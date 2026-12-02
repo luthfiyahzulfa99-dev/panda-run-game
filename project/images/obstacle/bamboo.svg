@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="124" viewBox="0 0 96 124">
+  <defs>
+    <linearGradient id="stalk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#347c32"/>
+      <stop offset=".28" stop-color="#77bd45"/>
+      <stop offset=".58" stop-color="#a6d95a"/>
+      <stop offset="1" stop-color="#3f8d35"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7fcf4c"/>
+      <stop offset="1" stop-color="#276e2e"/>
+    </linearGradient>
+  </defs>
+  <!-- leaves -->
+  <path d="M30 42 C9 34 7 22 3 13 C22 15 36 24 39 37 Z" fill="url(#leaf)" stroke="#286b2b" stroke-width="2"/>
+  <path d="M61 31 C76 12 89 13 94 11 C90 31 79 43 64 43 Z" fill="url(#leaf)" stroke="#286b2b" stroke-width="2"/>
+  <path d="M37 75 C17 72 9 60 5 50 C27 51 39 59 43 70 Z" fill="url(#leaf)" stroke="#286b2b" stroke-width="2"/>
+  <path d="M66 66 C82 50 91 53 95 52 C91 70 80 79 66 78 Z" fill="url(#leaf)" stroke="#286b2b" stroke-width="2"/>
+  <!-- bamboo stalks -->
+  <g stroke="#286b2b" stroke-width="2">
+    <path d="M17 123 L20 43 Q20 38 25 38 L34 39 Q38 40 37 45 L35 123 Z" fill="url(#stalk)"/>
+    <path d="M39 123 L41 17 Q41 12 46 12 L56 13 Q60 14 59 19 L58 123 Z" fill="url(#stalk)"/>
+    <path d="M61 123 L64 48 Q64 43 69 43 L78 44 Q82 45 81 50 L79 123 Z" fill="url(#stalk)"/>
+  </g>
+  <!-- bamboo joints -->
+  <g fill="#d2ec79" stroke="#286b2b" stroke-width="1.5">
+    <path d="M19 78 L36 79 L36 84 L19 83 Z"/>
+    <path d="M20 48 L37 49 L37 54 L20 53 Z"/>
+    <path d="M40 88 L58 89 L58 95 L40 94 Z"/>
+    <path d="M41 50 L59 51 L59 57 L41 56 Z"/>
+    <path d="M42 20 L59 21 L59 27 L42 26 Z"/>
+    <path d="M63 91 L80 92 L80 98 L63 97 Z"/>
+    <path d="M64 63 L81 64 L81 70 L64 69 Z"/>
+  </g>
+  <!-- glossy highlights -->
+  <g fill="#d8f59b" opacity=".55">
+    <path d="M24 43 L28 43 L26 119 L22 119 Z"/>
+    <path d="M46 18 L50 18 L48 119 L44 119 Z"/>
+    <path d="M69 49 L73 49 L71 119 L67 119 Z"/>
+  </g>
+</svg>

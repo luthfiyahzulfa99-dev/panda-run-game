@@ -1,0 +1,149 @@
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+body { font-family:"Nunito",sans-serif; background:#bfeaff; user-select:none; -webkit-user-select:none; }
+#board {
+    position:relative; width:100%; height:100vh; overflow:hidden;
+    background-image:url("images/background/bg-cloud.png"); background-size:cover; background-position:0 0;
+    transition:background-image .8s ease;
+}
+#credits-text {
+    position:absolute; z-index:24; top:9px; left:50%; transform:translateX(-50%);
+    width:calc(100% - 24px); text-align:center; color:#fff;
+    font:800 clamp(8px,1.05vw,12px) "Nunito",sans-serif;
+    line-height:1.35; letter-spacing:.1px;
+    text-shadow:0 1px 3px rgba(0,0,0,.75), 0 0 5px rgba(0,0,0,.45);
+    pointer-events:none;
+}
+#header {
+    position:absolute; z-index:20; top:0; left:0; width:100%; padding:52px 22px 15px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+}
+.hud-group { display:flex; align-items:center; gap:10px; }
+.hud-item {
+    min-width:82px; padding:7px 13px; display:flex; flex-direction:column;
+    color:#fff; background:rgba(13,39,68,.78); border:2px solid rgba(255,255,255,.85);
+    border-radius:13px; box-shadow:0 4px 0 rgba(0,0,0,.13); backdrop-filter:blur(5px);
+}
+.hud-label { font-size:10px; letter-spacing:1.4px; font-weight:900; opacity:.82; }
+.hud-item strong { font-family:"Bungee",sans-serif; font-size:19px; line-height:1.25; }
+.hud-center { text-align:center; color:#fff; text-shadow:0 2px 5px #17344d; padding-top:4px; }
+.hud-center .hud-label { display:block; }
+#lives { font-size:21px; white-space:nowrap; }
+#pause-button {
+    border:0; border-radius:12px; padding:11px 14px; color:#fff; background:#ff9e32;
+    font:900 12px "Nunito",sans-serif; cursor:pointer; box-shadow:0 4px 0 #c86d12;
+}
+#pause-button:active,#mobile-jump:active,.main-button:active { transform:translateY(3px); box-shadow:none; }
+#area { position:absolute; inset:0; overflow:hidden; }
+#dino {
+    position:absolute; z-index:5; left:clamp(25px,6vw,70px); bottom:0;
+    width:clamp(104px,13vw,126px); height:clamp(136px,22vh,164px); margin-bottom:55px;
+    background:url("images/panda/run1.png") center bottom/100% 100% no-repeat;
+    animation:pandaRun .32s steps(1,end) infinite;
+    transform:translate3d(0,0,0); will-change:transform;
+}
+@keyframes pandaRun {
+    0%,24% { background-image:url("images/panda/run1.png"); }
+    25%,49% { background-image:url("images/panda/run2.png"); }
+    50%,74% { background-image:url("images/panda/run7.png"); }
+    75%,100% { background-image:url("images/panda/run8.png"); }
+}
+#dino.jumping { animation:none; background-image:url("images/panda/run7.png"); }
+#dino.freeze { animation:none; background-image:url("images/panda/run7.png"); }
+#dino.invulnerable { animation:pandaRun .32s steps(1,end) infinite, blink .14s linear infinite; }
+@keyframes blink { 50% { opacity:.28; } }
+#dino.hurt { filter:brightness(1.7) saturate(.6); }
+#dino.shielded { filter:drop-shadow(0 0 9px #55eaff) drop-shadow(0 0 16px #55eaff); }
+
+/* Variasi rintangan: ukuran dan dasar hitbox konsisten. */
+.obstacle {
+    position:absolute; z-index:4; bottom:0; margin-bottom:55px;
+    width:78px; height:98px; background-position:center bottom;
+    background-repeat:no-repeat; background-size:100% 100%; will-change:left;
+}
+.obstacle-bamboo { background-image:url("images/obstacle/bamboo.svg"); }
+.obstacle-bamboo-tall { width:86px; height:112px; background-image:url("images/obstacle/bamboo.svg"); }
+.obstacle-redbox { width:78px; height:88px; background-image:url("images/obstacle/redbox.png"); }
+.obstacle-stump { width:82px; height:92px; background-image:url("images/obstacle/stump.svg"); }
+.obstacle-rock { width:94px; height:72px; background-image:url("images/obstacle/rock.svg"); }
+.coin-sprite {
+    position:absolute; z-index:6; display:flex; align-items:center; justify-content:center;
+    width:38px; height:38px; margin-bottom:80px; bottom:0; border-radius:50%;
+    border:3px solid #a86618; background:radial-gradient(circle at 32% 25%,#fff6b0 0 10%,#ffd34e 30%,#f4a51e 70%,#b96b12 100%);
+    box-shadow:0 2px 0 #7e4b14, inset 0 0 0 2px #fff0a0;
+    transform:scale(1); animation:coinBob .55s ease-in-out infinite alternate; will-change:left,transform;
+}
+.coin-sprite::after { content:"🐼"; display:block; font-size:19px; line-height:1; filter:drop-shadow(0 1px 0 #9a5c18); }
+.coin-panda::after { content:"🐼"; }
+.coin-bamboo { background:radial-gradient(circle at 30% 25%,#eaff9a 0 10%,#a7dc43 32%,#68a92c 72%,#36741e 100%); border-color:#39751e; box-shadow:0 2px 0 #285f17,inset 0 0 0 2px #eaffb0; }
+.coin-bamboo::after { content:"🎋"; font-size:19px; }
+.coin-paw { background:radial-gradient(circle at 30% 25%,#ffe7c3,#d99a53 60%,#9c5c25); border-color:#8c501f; }
+.coin-paw::after { content:"🐾"; font-size:20px; }
+.coin-heart { background:radial-gradient(circle at 30% 25%,#ffe0e9,#ff8aa8 55%,#c83c66); border-color:#a82b51; box-shadow:0 2px 0 #852040,inset 0 0 0 2px #ffd5e0; }
+.coin-heart::after { content:"❤️"; font-size:18px; }
+@keyframes coinBob { to { transform:translateY(-4px) scale(1.06); } }
+.shield-orb {
+    position:absolute; z-index:6; width:38px; height:38px; margin-bottom:80px; bottom:0; border-radius:50%;
+    border:3px solid #efffff; background:radial-gradient(circle at 30% 25%,#fff,#5beaff 38%,#1476cb 78%);
+    box-shadow:0 0 12px #45eaff,0 0 24px #45eaff; animation:shieldFloat .65s ease-in-out infinite alternate;
+}
+@keyframes shieldFloat { to { transform:translateY(-8px) scale(1.08); } }
+.explode-effect {
+    position:absolute; z-index:10; width:128px; height:164px; margin-bottom:55px;
+    background:url("images/effect/explode.png") 0 0 no-repeat; animation:explode .75s steps(12) forwards; pointer-events:none;
+}
+@keyframes explode { to { background-position:-1537px 0; opacity:0; } }
+.coin-spark {
+    position:absolute; z-index:11; width:10px; height:10px; border-radius:50%; background:#ffe46b;
+    box-shadow:0 0 12px #ffb000; animation:spark .45s ease-out forwards; pointer-events:none;
+}
+@keyframes spark { to { transform:translateY(-32px) scale(.1); opacity:0; } }
+
+.game-overlay {
+    position:absolute; z-index:30; inset:0; display:flex; align-items:center; justify-content:center;
+    padding:18px; background:rgba(8,23,43,.55); backdrop-filter:blur(5px);
+}
+.hidden { display:none !important; }
+.game-panel {
+    width:min(92vw,410px); padding:28px; text-align:center; color:#18314c;
+    background:linear-gradient(145deg,#fff,#eaf6ff); border:4px solid #fff; border-radius:26px;
+    box-shadow:0 18px 45px rgba(0,0,0,.28);
+}
+.game-panel h1,.game-panel h2 { margin:0 0 10px; font-family:"Bungee",sans-serif; letter-spacing:1px; color:#1677d2; }
+.game-panel h1 { font-size:clamp(28px,6vw,42px); }
+.game-panel h2 { font-size:clamp(25px,5vw,34px); color:#f05a45; }
+.game-panel p { margin:8px 0; font-weight:900; line-height:1.5; }
+.panda-emoji { font-size:54px; margin-bottom:5px; animation:pandaBounce .6s ease-in-out infinite alternate; }
+@keyframes pandaBounce { to { transform:translateY(-7px); } }
+.help-text { color:#55738e; font-size:13px; }
+.main-button {
+    margin-top:17px; padding:13px 28px; min-width:170px; border:0; border-radius:14px;
+    color:#fff; background:linear-gradient(135deg,#1689e8,#0756ad); font:900 15px "Nunito",sans-serif;
+    cursor:pointer; box-shadow:0 5px 0 #06417f; transition:transform .1s,box-shadow .1s;
+}
+.result-line { display:flex; justify-content:space-between; padding:8px 4px; border-bottom:1px solid #d8e8f5; font-weight:900; }
+.result-line strong { color:#1677d2; }
+#toast {
+    position:absolute; z-index:25; top:100px; left:50%; transform:translateX(-50%) translateY(-8px);
+    padding:10px 18px; border-radius:30px; color:#102b4e; background:#ffe16a; font-weight:900;
+    font-size:13px; opacity:0; pointer-events:none; transition:opacity .18s,transform .18s;
+    white-space:nowrap; box-shadow:0 4px 12px #0002;
+}
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+#mobile-jump {
+    display:none; position:absolute; z-index:22; bottom:18px; right:18px; border:3px solid #fff;
+    border-radius:50px; padding:14px 18px; background:#1677d2; color:#fff;
+    font:900 13px "Nunito",sans-serif; box-shadow:0 5px 0 #06417f; cursor:pointer;
+}
+@media (max-width:700px) {
+    #credits-text { top:5px; width:calc(100% - 16px); font-size:clamp(7px,2vw,10px); }
+    #header { padding:42px 10px 10px; gap:5px; }
+    .hud-group { gap:5px; }
+    .hud-item { min-width:54px; padding:6px 8px; border-radius:10px; }
+    .hud-item strong { font-size:14px; }
+    .hud-label { font-size:8px; letter-spacing:1px; }
+    #lives { font-size:16px; }
+    #pause-button { padding:9px 10px; font-size:10px; }
+    #mobile-jump { display:block; }
+    #toast { top:78px; font-size:11px; }
+}

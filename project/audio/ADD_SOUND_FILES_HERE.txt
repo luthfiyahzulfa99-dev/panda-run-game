@@ -1,0 +1,3 @@
+Tambahkan file MP3 sound kamu ke folder audio ini:
+run.mp3, jump.mp3, coin.mp3, hit.mp3, gameover.mp3, bgmusic.mp3
+File audio tidak disertakan dalam update ini. Script sudah memiliki pemanggil sound.

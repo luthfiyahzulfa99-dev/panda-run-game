@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Run</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="board">
+        <div id="credits-text">Created by Septian Eko Prasetyo, S.Pd., M.Eng. | Modified by Luthfiyah Zulfa - 2605090072</div>
+        <div id="header">
+            <div class="hud-group">
+                <div class="hud-item"><span class="hud-label">SCORE</span><strong><span id="score">0</span></strong></div>
+                <div class="hud-item"><span class="hud-label">POINT</span><strong><span id="points">0</span></strong></div>
+            </div>
+            <div class="hud-center">
+                <span class="hud-label">NYAWA</span>
+                <strong id="lives" aria-label="3 nyawa">❤️ ❤️ ❤️</strong>
+            </div>
+            <div class="hud-group hud-right">
+                <div class="hud-item"><span class="hud-label">COIN</span><strong>🪙 <span id="coin">0</span></strong></div>
+                <button id="pause-button" type="button">Ⅱ PAUSE</button>
+            </div>
+        </div>
+
+        <div id="area">
+            <div id="dino" aria-label="Panda"></div>
+        </div>
+
+        <div id="start-screen" class="game-overlay">
+            <div class="game-panel">
+                <div class="panda-emoji">🐼</div>
+                <h1>PANDA RUN</h1>
+                <p>Bantu Panda melewati rintangan dan kumpulkan koin!</p>
+                <p class="help-text">SPACE / ↑ / klik untuk lompat</p>
+                <button id="start-button" class="main-button" type="button">MULAI</button>
+            </div>
+        </div>
+
+        <div id="pause-screen" class="game-overlay hidden">
+            <div class="game-panel">
+                <h2>PAUSE</h2>
+                <p>Game sedang dijeda.</p>
+                <button id="resume-button" class="main-button" type="button">LANJUTKAN</button>
+            </div>
+        </div>
+
+        <div id="game-over" class="game-overlay hidden">
+            <div class="game-panel">
+                <h2>GAME OVER</h2>
+                <p>Nyawa Panda sudah habis!</p>
+                <div class="result-line"><span>Score</span><strong id="final_score">0</strong></div>
+                <div class="result-line"><span>Total Point</span><strong id="final_points">0</strong></div>
+                <div class="result-line"><span>Best Score</span><strong id="best_score">0</strong></div>
+                <button id="retry-button" class="main-button" type="button">MAIN LAGI</button>
+            </div>
+        </div>
+
+        <div id="toast" aria-live="polite"></div>
+        <button id="mobile-jump" type="button" aria-label="Lompat">⬆ LOMPAT</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 105">
+ <defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b7c5d1"/><stop offset="1" stop-color="#647887"/></linearGradient></defs>
+ <path d="M8 95 18 58 43 25 76 12 112 37 132 74 125 95Z" fill="url(#stone)" stroke="#4b6475" stroke-width="6" stroke-linejoin="round"/>
+ <path d="m25 60 22-25 17 16-10 24-26 5M79 24l25 21-13 20-25-8" fill="#dce5eb" opacity=".55"/>
+ <path d="M32 87 57 78 85 88" fill="none" stroke="#4e6676" stroke-width="5" stroke-linecap="round"/>
+</svg>
